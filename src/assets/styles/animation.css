@@ -1,0 +1,31 @@
+/* Circular Reveal Theme Transition */
+::view-transition-old(root) {
+    animation: none;
+    z-index: 1;
+}
+
+::view-transition-new(root) {
+    animation: circle-reveal 650ms ease-in-out;
+    z-index: 2;
+}
+
+@keyframes circle-reveal {
+    from {
+        clip-path: circle(
+            0% at var(--theme-x, 50%) var(--theme-y, 50%)
+        );
+    }
+
+    to {
+        clip-path: circle(
+            150% at var(--theme-x, 50%) var(--theme-y, 50%)
+        );
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 0.01ms;
+    }
+}
