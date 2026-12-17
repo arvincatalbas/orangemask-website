@@ -3,7 +3,7 @@ import "./Home.css";
 
 const Home = () => {
     return (
-        <main className="home-section">
+        <section className="home-section">
             <div className="home-container">
 
                 {/* Introduction */}
@@ -45,7 +45,7 @@ const Home = () => {
                 </div>
 
             </div>
-        </main>
+        </section>
     );
 };
 
